@@ -3,146 +3,692 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jemari-IsyaraKU — Penerjemah BISINDO Dua Arah</title>
+  <title>Jemari IsyaraKu | Jembatan Komunikasi BISINDO &amp; Studio One-Shot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <div class="brand">
-        <div class="brand-icon">🤟</div>
-        <div class="brand-text">
-          <h1>Jemari-IsyaraKU</h1>
-          <p>Sistem Komunikasi Dua Arah Inklusif: Isyarat BISINDO ⟷ Suara & Teks</p>
+  <a href="#ruang-percakapan" class="skip-link">Langsung ke ruang percakapan</a>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#pembuka" class="brand" aria-label="Beranda Jemari IsyaraKu">
+        <img src="assets/logo-isyaraku-sun.jpg" width="38" height="38" alt="Lambang dua tangan isyarat dan matahari terbit Jemari IsyaraKu" class="brand-logo" fetchpriority="high">
+        <span class="brand-name">Jemari <em>IsyaraKu</em></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navigasi utama">
+        <a href="#ruang-percakapan" class="nav-link">Ruang Percakapan</a>
+        <a href="#studio-kosakata" class="nav-link">Studio Kustom</a>
+        <button type="button" id="guideBtn" class="nav-link nav-link--btn">Panduan 32 Gerakan</button>
+        <a href="#tentang-bisindo" class="nav-link">Tentang &amp; Privasi</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="status-inline" role="status" aria-live="polite">
+          <span id="backendDot" class="status-dot" aria-hidden="true"></span>
+          <span id="backendStatus">Memeriksa layanan...</span>
         </div>
-      </div>
-      <div class="header-actions">
-        <button id="guideBtn" class="btn btn-secondary">
-          📘 Panduan 32 Gerakan
+        <button type="button" id="profileMenuBtn" class="btn btn-quiet btn-sm profile-btn" aria-label="Kelola profil pengguna">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="5.25" r="2.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2.75 13.75a5.25 5.25 0 0 1 10.5 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="headerProfileLabel">Profil: Bawaan</span>
         </button>
-        <div class="status-badge">
-          <span id="backendDot" class="status-dot"></span>
-          <span id="backendStatus">Backend: Memeriksa...</span>
-        </div>
+        <button type="button" id="mobileMenuBtn" class="btn btn-quiet mobile-menu-btn" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
       </div>
-    </header>
-
-    <!-- Mode Selector Tabs -->
-    <div class="mode-tabs">
-      <button id="tabWord" class="tab-btn active">
-        💬 Mode Kosakata (WL-BISINDO · 32 Kata Real)
-      </button>
-      <button id="tabAlphabet" class="tab-btn">
-        🔤 Mode Eja Alfabet (A–Z · 26 Abjad)
-      </button>
-      <button id="tabHearing" class="tab-btn tab-hearing">
-        🎙️ Mode Suara Teman Dengar (Speech-to-Text)
-      </button>
     </div>
 
-    <!-- Main Workspace Grid -->
-    <div class="workspace-grid">
-      <!-- Camera Card (Untuk Teman Tuli) -->
-      <div class="card" id="cameraCard">
-        <div class="video-container">
-          <video id="video" playsinline muted></video>
-          <canvas id="overlay"></canvas>
-          <div class="video-overlay-info">
-            <span id="detectionChip" class="chip">Menunggu Kamera...</span>
-            <span id="bufferChip" class="chip" style="display: none;">Buffer: 0 frame</span>
+    <div id="mobileNavDrawer" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer-nav" aria-label="Navigasi ponsel">
+        <a href="#ruang-percakapan" class="mobile-nav-item">Ruang Percakapan</a>
+        <a href="#studio-kosakata" class="mobile-nav-item">Studio Kosakata Kustom</a>
+        <button type="button" id="mobileGuideBtn" class="mobile-nav-item mobile-nav-item--btn">Panduan 32 Gerakan</button>
+        <a href="#tentang-bisindo" class="mobile-nav-item">Tentang &amp; Privasi</a>
+        <button type="button" id="mobileProfileBtn" class="mobile-nav-item mobile-nav-item--btn">Ganti / Buat Profil Pengguna</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Pelat Pembuka Editorial dengan WebGL Solar Flare -->
+    <section id="pembuka" class="opening-section">
+      <div class="opening-plate" id="solar-flare-plate">
+        <canvas id="solarFlareCanvas" class="solar-canvas" aria-hidden="true"></canvas>
+
+        <div class="opening-card">
+          <div class="opening-kicker">
+            <span>RUANG PERCAKAPAN DUA ARAH</span>
+            <span aria-hidden="true">/</span>
+            <span>WL-BISINDO &amp; ONE-SHOT</span>
+          </div>
+          <h1 class="opening-title">
+            Bahasa isyarat dan suara bertemu di <em class="swash">satu meja</em> yang sama.
+          </h1>
+          <p class="opening-lede">
+            Terjemahkan gestur BISINDO dan abjad A-Z menjadi teks serta suara secara langsung, ubah ucapan Teman Dengar menjadi papan baca besar, dan latih kosakata dialek baru hanya dari satu video.
+          </p>
+          <div class="opening-actions">
+            <a href="#ruang-percakapan" class="btn btn-primary">
+              <span>Mulai Percakapan</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.25v9.5m0 0L4.5 9.25M8 12.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#studio-kosakata" class="btn btn-quiet">
+              <span>Studio Kosakata Kustom</span>
+            </a>
+            <button type="button" id="heroGuideBtn" class="tlink">
+              <span>Lihat 32 kosakata BISINDO</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="controls-bar">
-          <button id="startBtn" class="btn btn-primary">▶ Mulai Kamera</button>
-          <button id="stopBtn" class="btn btn-danger" disabled>⏹ Hentikan</button>
-          <button id="captureWordBtn" class="btn btn-warning" style="margin-left: auto;">
-            ⚡ Tangkap Gestur
+        <button type="button" id="motionToggleBtn" class="motion-toggle" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" data-motion-icon aria-hidden="true">
+            <path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span data-motion-label>Jeda latar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 01. Ruang Percakapan Dua Arah -->
+    <section id="ruang-percakapan" class="workspace-section" aria-labelledby="workspaceHeading">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow">01 · RUANG PERCAKAPAN</p>
+          <h2 id="workspaceHeading" class="section-title">Pilih cara berkomunikasi</h2>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Mode komunikasi dua arah">
+          <button type="button" id="tabWord" class="tab-btn active" role="tab" aria-selected="true" aria-controls="cameraCard" tabindex="0">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5.5 8.5V3.75a1 1 0 1 1 2 0V7.5m0-2.5a1 1 0 1 1 2 0v3m0-1.75a1 1 0 1 1 2 0v3.5c0 2.3-1.75 3.75-3.95 3.75-1.65 0-3-.85-3.8-2.25L2.7 9.4a1 1 0 0 1 1.65-1.12L5.5 9.5v-1Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Kosakata BISINDO (32 + Kustom)</span>
+          </button>
+          <button type="button" id="tabAlphabet" class="tab-btn" role="tab" aria-selected="false" aria-controls="cameraCard" tabindex="-1">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 12 6.2 4h.6L10 12M4.1 9.5h4.8M11.5 6.5h3L11.5 12h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Eja Alfabet (A-Z)</span>
+          </button>
+          <button type="button" id="tabHearing" class="tab-btn" role="tab" aria-selected="false" aria-controls="hearingCard" tabindex="-1">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="6" y="2.25" width="4" height="6.5" rx="2" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M3.75 7.5a4.25 4.25 0 0 0 8.5 0M8 11.75v2M5.75 13.75h4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>Suara Teman Dengar</span>
           </button>
         </div>
+      </div>
 
-        <!-- Live Prediction Display -->
-        <div class="prediction-banner">
-          <div class="pred-left">
-            <span class="pred-title" id="predModeTitle">Kosakata Terdeteksi</span>
-            <span class="pred-value" id="currentPrediction">–</span>
-          </div>
-          <div class="confidence-meter-container">
-            <div class="confidence-bar-bg">
-              <div id="confidenceFill" class="confidence-bar-fill"></div>
+      <div class="workspace-grid">
+        <!-- Panel Kiri (5fr): Panggung Kamera Isyarat -->
+        <section class="panel input-panel" id="cameraCard" role="tabpanel" aria-labelledby="tabWord">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title" id="inputPanelTitle">Kamera Kosakata BISINDO</h3>
+              <p class="panel-sub" id="inputPanelSub">Pelacakan MediaPipe lokal, inferensi 32 kata &amp; kosakata profil</p>
             </div>
-            <span id="confidenceText" class="confidence-text">Keyakinan: 0%</span>
+            <span id="bufferChip" class="mono-meta">0 frame</span>
           </div>
+
+          <div class="video-stage">
+            <video id="video" playsinline muted></video>
+            <canvas id="overlay"></canvas>
+
+            <div id="cameraEmptyState" class="stage-state">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="6" y="10" width="36" height="28" rx="6" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="24" cy="24" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M15 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <p class="stage-state-title">Kamera belum dinyalakan</p>
+              <p class="stage-state-desc">Posisikan bahu hingga kedua tangan terlihat, lalu tekan Aktifkan Kamera.</p>
+            </div>
+
+            <div id="cameraLoadingState" class="stage-state stage-state--loading" hidden>
+              <p class="stage-state-title" id="cameraLoadingTitle">Menyiapkan pelacak tangan...</p>
+              <p class="stage-state-desc">Memuat model pengenalan di browser. Tunggu beberapa detik.</p>
+            </div>
+
+            <div class="stage-status-bar">
+              <span id="detectionChip" class="stage-status-text">Kamera siap dinyalakan</span>
+            </div>
+          </div>
+
+          <div id="cameraErrorBanner" class="inline-alert" role="alert" hidden>
+            <div class="inline-alert-body">
+              <strong id="cameraErrorTitle">Kamera tidak dapat diakses</strong>
+              <p id="cameraErrorDesc">Izinkan akses kamera di pengaturan browser Anda, lalu coba kembali.</p>
+            </div>
+            <button type="button" id="retryCameraBtn" class="btn btn-quiet btn-sm">Coba Lagi</button>
+          </div>
+
+          <div class="controls-bar">
+            <button type="button" id="startBtn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 3.5v9l7.5-4.5L5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>Aktifkan Kamera</span>
+            </button>
+            <button type="button" id="stopBtn" class="btn btn-danger-outline" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Hentikan</span>
+            </button>
+            <button type="button" id="captureWordBtn" class="btn btn-quiet">
+              <span>Tangkap Gestur</span>
+            </button>
+          </div>
+
+          <div class="prediction-panel" aria-live="polite">
+            <div class="pred-row">
+              <div>
+                <div class="pred-label-row">
+                  <span class="pred-label" id="predModeTitle">Kosakata terdeteksi</span>
+                  <span class="source-tag" id="predSourceBadge" hidden>Kustom</span>
+                </div>
+                <div class="pred-value" id="currentPrediction">-</div>
+              </div>
+              <div class="confidence-block">
+                <div class="confidence-bar-bg" aria-hidden="true">
+                  <div id="confidenceFill" class="confidence-bar-fill"></div>
+                </div>
+                <span id="confidenceText" class="mono-meta">Keyakinan: 0%</span>
+              </div>
+            </div>
+
+            <div id="topAlternatives" class="top-alternatives" hidden>
+              <span class="alt-label">Pilihan lain:</span>
+              <div id="altChips" class="alt-chips-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Kiri Alternatif (5fr): Panggung Suara Teman Dengar -->
+        <section class="panel input-panel" id="hearingCard" role="tabpanel" aria-labelledby="tabHearing" hidden>
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Mikrofon Teman Dengar</h3>
+              <p class="panel-sub">Ucapan lisan langsung tertulis besar untuk Teman Tuli</p>
+            </div>
+            <span id="sttStatus" class="status-pill-quiet">Siap merekam</span>
+          </div>
+
+          <div class="hearing-stage">
+            <p class="hearing-guide">
+              Bicara dengan tempo normal dan jelas ke arah mikrofon. Kalimat yang selesai diucapkan otomatis ditambahkan ke Papan Percakapan.
+            </p>
+
+            <div class="hearing-control-area">
+              <button type="button" id="micToggleBtn" class="btn btn-primary btn-mic">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="6" y="2.25" width="4" height="6.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M3.75 7.5a4.25 4.25 0 0 0 8.5 0M8 11.75v2M5.75 13.75h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span id="micBtnText">Mulai Mendengarkan</span>
+              </button>
+
+              <div class="mic-level-track" aria-hidden="true">
+                <div id="micLevelBar" class="mic-level-fill"></div>
+              </div>
+            </div>
+
+            <div class="hearing-interim">
+              <span class="pred-label">Suara sementara</span>
+              <div id="sttInterimText" class="stt-live-text" aria-live="polite">Menunggu ucapan masuk...</div>
+            </div>
+          </div>
+
+          <div id="sttErrorBanner" class="inline-alert" role="alert" hidden>
+            <div class="inline-alert-body">
+              <strong id="sttErrorTitle">Pengenalan suara tidak tersedia</strong>
+              <p id="sttErrorDesc">Gunakan browser berbasis Chromium (Chrome atau Edge) dan izinkan akses mikrofon.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Kanan (7fr): Papan Percakapan Inklusif -->
+        <section class="panel output-panel" aria-labelledby="boardHeading">
+          <div class="panel-header output-header">
+            <div>
+              <h3 id="boardHeading" class="panel-title">Papan Percakapan</h3>
+              <p class="mono-meta" id="statusHint">Mode Kosakata · 32 Kata WL-BISINDO</p>
+            </div>
+
+            <div class="board-view-controls">
+              <button type="button" id="flipBoardBtn" class="btn btn-quiet btn-sm" aria-pressed="false" title="Putar teks 180 derajat untuk dibaca lawan bicara di seberang meja">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M12.5 5.5A5 5 0 0 0 3.7 4.7M3.5 2.5v2.8h2.8M3.5 10.5a5 5 0 0 0 8.8.8m.2 2.2v-2.8H9.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Putar 180°</span>
+              </button>
+              <button type="button" id="fontScaleBtn" class="btn btn-quiet btn-sm" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 12.5 5.5 4h.6l3 8.5M3.5 10h4.5M10.5 7.5h3.5M12.25 5.75v3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-scale-label>Teks Besar</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="outputBoardBody" class="output-board-body">
+            <div id="transcriptBox" class="transcript-area" role="region" aria-label="Hasil percakapan" aria-live="polite" tabindex="0">
+              <span id="placeholderText" class="transcript-placeholder">
+                Kata dari gerakan isyarat atau ucapan suara akan tampil di sini dalam ukuran yang mudah dibaca.
+              </span>
+            </div>
+          </div>
+
+          <div id="undoClearBanner" class="undo-banner" role="status" hidden>
+            <span>Papan percakapan telah dikosongkan.</span>
+            <button type="button" id="undoClearBtn" class="btn btn-quiet btn-sm">Urungkan</button>
+          </div>
+
+          <div class="transcript-actions">
+            <button type="button" id="speakBtn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 6.25h2.5L9 3.5v9L5.5 9.75H3a.75.75 0 0 1-.75-.75V7c0-.41.34-.75.75-.75ZM11.25 5.75a3.25 3.25 0 0 1 0 4.5M13 4a5.75 5.75 0 0 1 0 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Bacakan Suara</span>
+            </button>
+
+            <div class="transcript-edit-group">
+              <button type="button" id="copyBtn" class="btn btn-quiet">Salin</button>
+              <button type="button" id="spaceBtn" class="btn btn-quiet">Spasi</button>
+              <button type="button" id="backspaceBtn" class="btn btn-quiet">Hapus</button>
+            </div>
+
+            <button type="button" id="clearBtn" class="btn btn-danger-text">Bersihkan</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 02. Studio Kosakata Kustom (One-Shot Learning) -->
+    <section id="studio-kosakata" class="studio-section" aria-labelledby="studioHeading">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow">02 · STUDIO KOSAKATA KUSTOM (ONE-SHOT)</p>
+          <h2 id="studioHeading" class="section-title">Ajarkan dialek lokal atau istilah baru dari satu video</h2>
+          <p class="section-lede">
+            Ekstrak koordinat sendi tangan, pangkas segmen gerakan inti, bangun 24 variasi augmentasi sintetis, lalu uji langsung dalam hitungan detik tanpa mengganggu akurasi 32 kosakata utama.
+          </p>
         </div>
 
-        <!-- Top-3 Alternative Predictions Chips -->
-        <div id="topAlternatives" class="top-alternatives" style="display: none;">
-          <span class="alt-label">Alternatif Teratas:</span>
-          <div id="altChips" class="alt-chips-container"></div>
+        <div class="studio-profile-bar">
+          <div class="profile-field">
+            <label for="studioProfileSelect">Profil aktif (terisolasi)</label>
+            <select id="studioProfileSelect"></select>
+          </div>
+          <button type="button" id="openProfileModalBtn" class="btn btn-quiet btn-sm">Profil Baru</button>
         </div>
       </div>
 
-      <!-- Hearing Card (Untuk Teman Dengar Berbicara ke Teman Tuli) -->
-      <div class="card" id="hearingCard" style="display: none;">
-        <div class="card-title">
-          <span>🎙️ Mikrofon Teman Dengar</span>
-          <span class="chip" id="sttStatus">Siap Merekam</span>
-        </div>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Teman dengar dapat berbicara langsung ke mikrofon. Suara akan langsung diubah menjadi teks besar di papan percakapan agar Teman Tuli dapat membaca dengan cepat dan jelas.
-        </p>
-        <div class="hearing-mic-box">
-          <button id="micToggleBtn" class="btn btn-primary btn-large-mic">
-            <span class="mic-icon">🎙️</span>
-            <span id="micBtnText">Mulai Berbicara</span>
-          </button>
-        </div>
-        <div class="hearing-interim-box">
-          <span class="pred-title">Deteksi Suara Masuk:</span>
-          <div id="sttInterimText" class="stt-live-text">–</div>
-        </div>
+      <div class="studio-grid">
+        <!-- Studio Kiri: Input Video Fleksibel, Pratinjau Kerangka & Pemotong Segmen -->
+        <section class="panel" aria-labelledby="studioInputHeading">
+          <div class="panel-header">
+            <div>
+              <h3 id="studioInputHeading" class="panel-title">1. Input Video &amp; Pratinjau Kerangka</h3>
+              <p class="panel-sub">Rekam 2-5 detik lewat kamera atau unggah berkas video pendek</p>
+            </div>
+            <span id="studioFrameStats" class="mono-meta">0 frame</span>
+          </div>
+
+          <div class="studio-source-tabs" role="tablist" aria-label="Sumber sampel video one-shot">
+            <button type="button" id="sourceTabRecord" class="source-tab active" role="tab" aria-selected="true">
+              Rekam Kamera Web
+            </button>
+            <button type="button" id="sourceTabUpload" class="source-tab" role="tab" aria-selected="false">
+              Unggah Video (2-5 detik)
+            </button>
+          </div>
+
+          <!-- Pratinjau Video + Kerangka Deteksi -->
+          <div class="video-stage studio-video-stage">
+            <video id="studioVideo" playsinline muted></video>
+            <canvas id="studioOverlay"></canvas>
+
+            <div id="studioEmptyState" class="stage-state">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="6" y="12" width="26" height="24" rx="5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m32 20 10-5v18l-10-5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <p class="stage-state-title" id="studioEmptyTitle">Siap merekam sampel isyarat baru</p>
+              <p class="stage-state-desc" id="studioEmptyDesc">Tekan Rekam Sampel untuk hitung mundur 3 detik, atau unggah berkas video pendek.</p>
+            </div>
+
+            <div id="studioCountdownBadge" class="countdown-overlay" hidden aria-live="assertive">
+              <span id="studioCountdownNumber">3</span>
+              <span class="countdown-label">Bersiap...</span>
+            </div>
+
+            <div class="stage-status-bar">
+              <span id="studioStatusText" class="stage-status-text">Menunggu video sampel</span>
+            </div>
+          </div>
+
+          <!-- Kontrol Rekam Kamera -->
+          <div id="studioRecordControls" class="controls-bar">
+            <button type="button" id="studioRecordBtn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="5" fill="currentColor"/>
+              </svg>
+              <span>Rekam Sampel (4 detik)</span>
+            </button>
+            <button type="button" id="studioStopRecordBtn" class="btn btn-danger-outline" disabled>
+              <span>Selesai Rekam</span>
+            </button>
+          </div>
+
+          <!-- Kontrol Unggah Berkas Video -->
+          <div id="studioUploadControls" class="upload-box" hidden>
+            <label for="studioVideoUpload" class="upload-label">Pilih berkas video pendek (.mp4, .webm, .mov)</label>
+            <input type="file" id="studioVideoUpload" accept="video/*" class="upload-input">
+            <p class="mono-meta" id="studioExtractStatus">Video akan dipindai kerangka tangannya secara otomatis di browser.</p>
+          </div>
+
+          <!-- Pemotong Segmen Video (Trimmer) -->
+          <div id="studioTrimmerBox" class="trimmer-box" hidden>
+            <div class="trimmer-head">
+              <strong>Pemotong Segmen Gerakan Inti</strong>
+              <span id="trimReadout" class="mono-meta">0.0d - 0.0d (0 frame)</span>
+            </div>
+
+            <div class="trim-sliders">
+              <div class="range-field">
+                <label for="trimStartRange">Potong awal</label>
+                <input type="range" id="trimStartRange" min="0" max="90" value="0">
+              </div>
+              <div class="range-field">
+                <label for="trimEndRange">Potong akhir</label>
+                <input type="range" id="trimEndRange" min="10" max="100" value="100">
+              </div>
+            </div>
+
+            <div class="trim-actions">
+              <button type="button" id="studioPreviewTrimBtn" class="btn btn-quiet btn-sm">Putar Segmen &amp; Kerangka</button>
+              <span class="mono-meta" id="studioHandQualityInfo">Siap dipangkas</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Studio Kanan: Label, Pelatihan Cepat One-Shot & Verifikasi 2-3x -->
+        <section class="panel" aria-labelledby="studioTrainHeading">
+          <div class="panel-header">
+            <div>
+              <h3 id="studioTrainHeading" class="panel-title">2. Label, Latih Cepat &amp; Uji Langsung</h3>
+              <p class="panel-sub">Ekstraksi vektor + 24 variasi augmentasi + pencocokan DTW</p>
+            </div>
+            <span class="mono-meta">One-Shot Engine</span>
+          </div>
+
+          <form id="customTrainForm" class="studio-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="customLabelInput">Nama kata atau frasa baru</label>
+                <input type="text" id="customLabelInput" name="label" maxlength="60" placeholder="Contoh: Puskesmas, Kopi Susu, Nama Saya" required>
+              </div>
+
+              <div class="form-field">
+                <label for="customCategorySelect">Kategori kosakata</label>
+                <select id="customCategorySelect" name="category">
+                  <option value="Dialek Lokal">Dialek Lokal</option>
+                  <option value="Nama Orang">Nama Orang</option>
+                  <option value="Istilah Teknis">Istilah Teknis</option>
+                  <option value="Layanan Publik">Layanan Publik</option>
+                  <option value="Sehari-hari">Sehari-hari</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="hand-fieldset">
+              <legend>Jumlah tangan yang digunakan</legend>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="customHandedness" value="two_hands" checked>
+                  <span>Dua tangan</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="customHandedness" value="one_hand">
+                  <span>Satu tangan</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div id="studioErrorBanner" class="inline-alert" role="alert" hidden>
+              <div class="inline-alert-body">
+                <strong id="studioErrorTitle">Data sampel belum lengkap</strong>
+                <p id="studioErrorDesc">Rekam atau unggah video dengan tangan terdeteksi sebelum melatih kata baru.</p>
+              </div>
+            </div>
+
+            <div id="studioTrainSuccess" class="success-banner" role="status" hidden>
+              <strong id="studioTrainSuccessTitle">Kata baru siap digunakan</strong>
+              <p id="studioTrainSuccessDesc"></p>
+            </div>
+
+            <button type="submit" id="trainCustomBtn" class="btn btn-primary btn-full">
+              <span>Latih &amp; Simpan Kata (1 Sampel)</span>
+            </button>
+          </form>
+
+          <!-- Layar Verifikasi Langsung Pasca-Latih (2-3x Praktik) -->
+          <div id="studioVerifyCard" class="verify-card" hidden>
+            <div class="verify-head">
+              <div>
+                <span class="pred-label">3. VERIFIKASI LANGSUNG PASCA-LATIH</span>
+                <h4 class="verify-title" id="verifyTargetTitle">Praktikkan gerakan: -</h4>
+              </div>
+              <span class="mono-meta" id="verifyScoreText">Kemiripan: 0%</span>
+            </div>
+
+            <div class="verify-slots" aria-label="Kemajuan verifikasi 3 kali praktik">
+              <div class="verify-slot" id="verifySlot1">Uji 1: Menunggu</div>
+              <div class="verify-slot" id="verifySlot2">Uji 2: Menunggu</div>
+              <div class="verify-slot" id="verifySlot3">Uji 3: Menunggu</div>
+            </div>
+
+            <p class="verify-hint" id="verifyHintText">
+              Tekan Mulai Uji Praktik lalu lakukan gerakan yang sama 2 hingga 3 kali di depan kamera.
+            </p>
+
+            <div class="verify-actions">
+              <button type="button" id="startVerifyBtn" class="btn btn-primary btn-sm">Mulai Uji Praktik</button>
+              <button type="button" id="stopVerifyBtn" class="btn btn-danger-outline btn-sm" hidden>Hentikan Uji</button>
+              <button type="button" id="verifyTriggerBtn" class="btn btn-quiet btn-sm" disabled>Uji Buffer Sekarang</button>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <!-- Output / Two-Way Conversation Board -->
-      <div class="card output-card">
-        <div class="card-title">
-          <span>Papan Percakapan Inklusif</span>
-          <span id="statusHint" style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">Siap</span>
+      <!-- Manajemen Kosakata Profil & Kontribusi Dataset Komunitas -->
+      <section id="studioLibraryCard" class="panel library-panel" aria-labelledby="libraryHeading">
+        <div class="panel-header">
+          <div>
+            <h3 id="libraryHeading" class="panel-title">Kosakata Kustom Profil Ini</h3>
+            <p class="panel-sub">Tersimpan terisolasi untuk profil aktif dan ikut dikenali pada Mode Kosakata BISINDO</p>
+          </div>
+          <span class="mono-meta" id="customSignsCount">0 kata kustom</span>
         </div>
 
-        <div id="transcriptBox" class="transcript-area">
-          <span id="placeholderText" class="transcript-placeholder">
-            Isyarat yang terdeteksi atau suara dari lawan bicara akan tampil di papan ini...
-          </span>
+        <div id="customSignsEmpty" class="library-empty">
+          Belum ada kosakata kustom pada profil ini. Rekam atau unggah video pendek di atas untuk menambahkan kata pertama Anda.
         </div>
 
-        <div class="transcript-actions">
-          <button id="speakBtn" class="btn btn-primary">🔊 Suarakan Teks (TTS)</button>
-          <button id="copyBtn" class="btn btn-secondary">📋 Salin</button>
-          <button id="spaceBtn" class="btn btn-secondary">␣ Spasi</button>
-          <button id="backspaceBtn" class="btn btn-secondary">⌫ Hapus</button>
-          <button id="clearBtn" class="btn btn-secondary" style="margin-left: auto;">🗑️ Bersihkan</button>
+        <div id="customSignsList" class="custom-signs-grid" hidden></div>
+      </section>
+    </section>
+
+    <!-- 03. Pita Kemanusiaan & Transparansi Teknis (Deep Mulberry Band) -->
+    <section id="tentang-bisindo" class="deep-section" aria-labelledby="deepHeading">
+      <div class="deep-band">
+        <div class="deep-grid">
+          <div class="deep-copy">
+            <div class="deep-emblem-row">
+              <img src="assets/logo-isyaraku-hands.jpg" width="52" height="52" alt="Ilustrasi dua tangan berbahasa isyarat Jemari IsyaraKu" class="deep-emblem">
+              <p class="eyebrow eyebrow--light">03 · KOMUNIKASI DUA ARAH</p>
+            </div>
+            <h2 id="deepHeading" class="deep-title">
+              Dibangun untuk percakapan setara antara <em>Teman Tuli</em> dan Teman Dengar.
+            </h2>
+            <p class="deep-lede">
+              BISINDO adalah bahasa isyarat alami komunitas Tuli di Indonesia yang kaya gerak dua tangan serta dialek daerah. Jemari IsyaraKu menghubungkan kosakata standar dan isyarat lokal dalam satu meja percakapan yang menghormati privasi.
+            </p>
+            <button type="button" id="deepGuideBtn" class="btn btn-accent-dark">
+              Buka Panduan 32 Gerakan
+            </button>
+          </div>
+
+          <dl class="facts-grid">
+            <div class="fact-item">
+              <dt>01 / KOSAKATA DASAR</dt>
+              <dd><strong>32 kata WL-BISINDO</strong> &amp; <strong>26 abjad A-Z</strong> siap diterjemahkan ke teks dan suara Bahasa Indonesia.</dd>
+            </div>
+            <div class="fact-item">
+              <dt>02 / EVALUASI TERUKUR</dt>
+              <dd>Model kata Bi-LSTM mencapai akurasi uji <strong>99,38%</strong> pada <strong>480 sampel uji</strong> dataset WL-BISINDO Real.</dd>
+            </div>
+            <div class="fact-item">
+              <dt>03 / ONE-SHOT &amp; DTW</dt>
+              <dd>Kata kustom dipelajari dari 1 video via <strong>24 augmentasi sintetis</strong>, vektor embedding, dan pencocokan <strong>Dynamic Time Warping</strong>.</dd>
+            </div>
+            <div class="fact-item">
+              <dt>04 / PRIVASI &amp; PROFIL</dt>
+              <dd>Ekstraksi MediaPipe berjalan di browser; rekaman video mentah tidak diunggah, hanya koordinat sendi terisolasi per profil.</dd>
+            </div>
+          </dl>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-isyaraku-sun.jpg" width="32" height="32" alt="" class="footer-logo">
+        <span class="brand-name">Jemari <em>IsyaraKu</em></span>
+        <span class="footer-tagline">Alat bantu komunikasi dua arah BISINDO dan suara.</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Tautan kaki halaman">
+        <a href="#ruang-percakapan" class="footer-link">Ruang Percakapan</a>
+        <a href="#studio-kosakata" class="footer-link">Studio Kosakata Kustom</a>
+        <button type="button" id="footerGuideBtn" class="footer-link footer-link--btn">Panduan 32 Gerakan</button>
+        <a href="#tentang-bisindo" class="footer-link">Privasi &amp; Data</a>
+      </nav>
+
+      <p class="footer-note" id="communityContribCounter">Sistem Komunikasi Inklusif BISINDO · Kontribusi komunitas tersimpan: 0 sampel</p>
+    </div>
+  </footer>
+
+  <!-- Dialog Panduan 32 Kosakata -->
+  <dialog id="vocabModal" class="vocab-dialog" aria-labelledby="vocabDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">REFERENSI KOSAKATA</p>
+        <h2 id="vocabDialogTitle" class="dialog-title">Panduan 32 Kosakata WL-BISINDO</h2>
+      </div>
+      <button type="button" id="closeVocabBtn" class="btn btn-quiet btn-sm" aria-label="Tutup panduan kosakata">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Tutup</span>
+      </button>
+    </div>
+
+    <div class="dialog-controls">
+      <div class="search-field">
+        <label for="vocabSearchInput">Cari kata atau kategori</label>
+        <input type="search" id="vocabSearchInput" placeholder="Contoh: terima kasih, waktu, warna..." autocomplete="off">
+      </div>
+      <p class="dialog-hint">Pilih kata mana saja untuk mendengarkan pelafalan suara Bahasa Indonesia.</p>
+    </div>
+
+    <div id="vocabModalBody" class="dialog-body">
+      <div id="vocabLoadingState" class="vocab-state">Memuat daftar 32 kosakata BISINDO...</div>
+      <div id="vocabEmptyState" class="vocab-state" hidden>Tidak ada kata yang cocok dengan pencarian Anda.</div>
+      <div id="vocabGrid" class="vocab-grid" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Manajemen Profil Terisolasi -->
+  <dialog id="profileModal" class="vocab-dialog dialog-compact" aria-labelledby="profileDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">ISOLASI PROFIL PENGGUNA</p>
+        <h2 id="profileDialogTitle" class="dialog-title">Pilih atau Buat Profil</h2>
+      </div>
+      <button type="button" id="closeProfileBtn" class="btn btn-quiet btn-sm" aria-label="Tutup jendela profil">
+        <span>Tutup</span>
+      </button>
+    </div>
+
+    <div class="dialog-body dialog-stack">
+      <p class="dialog-hint">
+        Setiap profil menyimpan kosakata kustomnya secara terpisah agar isyarat pribadi atau dialek lokal Anda tidak bercampur dengan pengguna lain.
+      </p>
+
+      <div id="profileList" class="profile-list"></div>
+
+      <form id="createProfileForm" class="profile-create-form" novalidate>
+        <div class="form-field">
+          <label for="newProfileNameInput">Buat profil baru</label>
+          <input type="text" id="newProfileNameInput" maxlength="32" placeholder="Contoh: Klinik Pagi, Dialek Jogja" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan &amp; Aktifkan Profil</button>
+      </form>
+      <p id="profileFormError" class="form-error-msg" role="alert" hidden></p>
+    </div>
+  </dialog>
+
+  <!-- Dialog Konfirmasi Kontribusi Dataset Komunitas -->
+  <dialog id="contributeModal" class="vocab-dialog dialog-compact" aria-labelledby="contribDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">KONTRIBUSI KOMUNITAS</p>
+        <h2 id="contribDialogTitle" class="dialog-title">Kirim Sampel ke Dataset Pusat</h2>
+      </div>
+      <button type="button" id="closeContribBtn" class="btn btn-quiet btn-sm" aria-label="Tutup dialog kontribusi">
+        <span>Tutup</span>
+      </button>
+    </div>
+
+    <div class="dialog-body dialog-stack">
+      <p class="dialog-hint" id="contribSummaryText">
+        Anda akan mengirimkan data koordinat sendi tangan (30 x 126 angka) dan label kata untuk dikurasi ke pembaruan model global. Video wajah Anda tidak pernah dikirim.
+      </p>
+
+      <label class="consent-check">
+        <input type="checkbox" id="contribConsentCheck">
+        <span>Saya setuju menyumbangkan koordinat landmark gerakan ini secara sukarela untuk pengembangan kamus BISINDO terbuka.</span>
+      </label>
+
+      <p id="contribErrorMsg" class="form-error-msg" role="alert" hidden></p>
+
+      <div class="contrib-actions">
+        <button type="button" id="confirmContribBtn" class="btn btn-primary">Kirim Kontribusi Sekarang</button>
+        <button type="button" id="cancelContribBtn" class="btn btn-quiet">Batal</button>
       </div>
     </div>
-  </div>
-
-  <!-- Modal Panduan 32 Gerakan WL-BISINDO -->
-  <div id="vocabModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>📘 Panduan 32 Kosakata WL-BISINDO (Akurasi: 99.38%)</h3>
-        <button id="closeVocabBtn" class="btn btn-secondary" style="padding: 4px 10px;">✕</button>
-      </div>
-      <div class="modal-body">
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Klik salah satu kata untuk mendengarkan lafal audio dan melihat tips gerakannya:
-        </p>
-        <div id="vocabGrid" class="vocab-grid"></div>
-      </div>
-    </div>
-  </div>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>

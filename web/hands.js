@@ -76,7 +76,7 @@ export function drawMultiHands(ctx, multiLandmarks, handednesses, width, height)
   for (let h = 0; h < multiLandmarks.length; h++) {
     const landmarks = multiLandmarks[h];
     const handedness = handednesses?.[h]?.[0]?.categoryName || "Right";
-    const strokeColor = handedness === "Left" ? "#10b981" : "#3b82f6"; // Hijau untuk kiri, biru untuk kanan
+    const strokeColor = handedness === "Left" ? "#FFC24B" : "#F4664D"; // Sappan Rose (kiri), Wild Plum (kanan)
 
     // Skeleton connections
     ctx.lineWidth = 3;
@@ -93,9 +93,9 @@ export function drawMultiHands(ctx, multiLandmarks, handednesses, width, height)
       const lm = landmarks[i];
       ctx.beginPath();
       ctx.arc(lm.x * width, lm.y * height, i === 0 ? 5 : 3.5, 0, 2 * Math.PI);
-      ctx.fillStyle = i === 0 ? "#f59e0b" : "#ffffff";
+      ctx.fillStyle = i === 0 ? "#FFC24B" : "#FFF6DE";
       ctx.fill();
-      ctx.strokeStyle = "#1e293b";
+      ctx.strokeStyle = "#2A2622";
       ctx.lineWidth = 1;
       ctx.stroke();
     }

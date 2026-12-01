@@ -8,6 +8,7 @@ import { normalizeSingleHandLandmarks } from "./alphabet.js";
 export class WordRecognizerClient {
   constructor(apiBaseUrl = "") {
     this.apiBaseUrl = apiBaseUrl;
+    this.profileId = "bawaan";
     this.buffer = [];
     this.maxBufferFrames = 40;
     this.minBufferFrames = 15;
@@ -17,6 +18,10 @@ export class WordRecognizerClient {
     this.cooldownMs = 1200;
     this.vocabulary = [];
     this.isPredicting = false;
+  }
+
+  setProfileId(profileId) {
+    this.profileId = profileId || "bawaan";
   }
 
   async loadVocabulary() {
@@ -102,7 +107,7 @@ export class WordRecognizerClient {
       const res = await fetch(`${this.apiBaseUrl}/api/predict/word`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sequence, top_k: 3 }),
+        body: JSON.stringify({ sequence, top_k: 3, profile_id: this.profileId }),
       });
       if (!res.ok) {
         throw new Error(`Server returned ${res.status}`);
